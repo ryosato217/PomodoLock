@@ -1,0 +1,71 @@
+name: PomodoLock
+options:
+  bundleIdPrefix: com.ryosato
+  deploymentTarget:
+    macOS: "14.0"
+packages:
+  PomodoroCore:
+    path: Packages/PomodoroCore
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: 2.0.0
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  PomodoLock:
+    type: application
+    platform: macOS
+    sources: [App]
+    dependencies:
+      - package: PomodoroCore
+        product: PomodoroCore
+      - package: PomodoroCore
+        product: PomodoLockControl
+      - package: KeyboardShortcuts
+      # AI ツール・ターミナルから操作する `pomodolock` コマンドを Contents/Helpers に同梱する
+      - target: pomodolock-cli
+        embed: true
+        codeSign: true
+        copy:
+          destination: wrapper
+          subpath: Contents/Helpers
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: PomodoLock
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.productivity
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ryosato.pomodolock
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: NO
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      # 開発用ビルドは別のバンドル ID にして、設定・記録・ソケットを本番と分ける
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: com.ryosato.pomodolock.dev
+  # ターゲット名・モジュール名はアプリ（PomodoLock）と大文字小文字違いで衝突しないよう別名にする
+  pomodolock-cli:
+    type: tool
+    platform: macOS
+    sources: [CLI]
+    dependencies:
+      - package: PomodoroCore
+        product: PomodoLockControl
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ryosato.pomodolock.cli
+        PRODUCT_NAME: pomodolock
+        PRODUCT_MODULE_NAME: PomodoLockCLI
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: NO
+        SKIP_INSTALL: YES
