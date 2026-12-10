@@ -135,9 +135,21 @@ AI ツールに「今日は 19 時まで。カレンダーの MTG も入れて�
 - macOS 14 Sonoma 以降（Apple Silicon / Intel）
 - ビルドには Swift 6.1 以上を含む Xcode（16.3 以降）が必要です
 
-## インストール（ソースからビルド）
+## インストール
 
-現時点では署名・公証済みの配布物はありません。Xcode でビルドしてください。
+1. [Releases](https://github.com/ryosato217/PomodoLock/releases/latest) から `PomodoLock-<版>.dmg` をダウンロードします
+2. dmg を開き、PomodoLock を Applications フォルダにドラッグします
+3. 初回だけ「Apple は検証できませんでした」と出ます。「システム設定 → プライバシーとセキュリティ」の「このまま開く」から開いてください（画面付きの手順：[docs/install.md](docs/install.md)）
+
+この警告は、Apple の有料の開発者登録（公証）をしていないために出るものです。2回目からは普通に開けます。
+
+初回起動後、メニューバーのアイコンから「設定…」を開いて「ログイン時に起動」をオンにしておくと便利です。
+
+新しい版が出たことを知りたい場合は、GitHub の「Watch → Custom → Releases」を使ってください。PomodoLock 自身は更新を確認しません（通信をしないため）。
+
+### ソースからビルドする
+
+ビルドには Xcode と [XcodeGen](https://github.com/yonaskolb/XcodeGen) が必要です。
 
 ```bash
 brew install xcodegen
@@ -147,8 +159,6 @@ xcodegen generate
 xcodebuild -project PomodoLock.xcodeproj -scheme PomodoLock -configuration Release -derivedDataPath build build
 cp -R build/Build/Products/Release/PomodoLock.app /Applications/
 ```
-
-初回起動後、メニューバーのアイコンから「設定…」を開いて「ログイン時に起動」をオンにしておくと便利です。
 
 ## AI ツールから使う
 
@@ -303,9 +313,11 @@ idle ─▶ focus ─▶ shortBreak / longBreak ─▶ awaitingFocus ─▶ focu
 cd Packages/PomodoroCore && swift test
 ```
 
-Debug ビルドはバンドル ID が `com.ryosato.pomodolock.dev` になり、設定・作業記録・ソケットも
+Debug ビルドは「PomodoLock Dev」（アイコンに DEV の帯、バンドル ID `com.ryosato.pomodolock.dev`）になり、設定・作業記録・ソケットも
 `~/Library/Application Support/PomodoLock-com.ryosato.pomodolock.dev/` に分かれます。
-本番用のアプリを入れたままでも、データを混ぜずに試せます。
+本番用のアプリを入れたままでも、データを混ぜずに同時に試せます。
+
+変更履歴は [CHANGELOG.md](CHANGELOG.md) にあります。
 
 ### 依存ライブラリ
 
@@ -315,7 +327,7 @@ Debug ビルドはバンドル ID が `com.ryosato.pomodolock.dev` になり、�
 
 自分用に作ったアプリをそのまま公開しています。
 
-- 署名・公証済みの配布物はありません。使う場合は「インストール（ソースからビルド）」の手順で、ご自身の Mac でビルドしてください
+- 配布物は Apple の公証を受けていません（ad-hoc 署名）。初回の開き方は [docs/install.md](docs/install.md) を見てください
 - Issue や Pull Request には対応できないことがあります
 - 改造したい場合は Fork して自由に作り変えてください
 
