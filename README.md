@@ -328,7 +328,7 @@ Debug ビルドは「PomodoLock Dev」（アイコンに DEV の帯、バンド�
 自分用に作ったアプリをそのまま公開しています。
 
 - 配布物は Apple の公証を受けていません（ad-hoc 署名）。初回の開き方は [docs/install.md](docs/install.md) を見てください
-- Issue や Pull Request には対応できないことがあります
+- 不具合の報告や要望は [Issue](https://github.com/ryosato217/PomodoLock/issues) で受け付けています。ただし、返事や対応は約束できません
 - 改造したい場合は Fork して自由に作り変えてください
 
 ## ライセンス
